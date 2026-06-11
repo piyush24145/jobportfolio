@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;600;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Orbitron', monospace;
+
+  --color-bg-space: #030014;
+  --color-accent-purple: #a855f7;
+  --color-accent-blue: #3b82f6;
+  --color-accent-indigo: #6366f1;
+  --color-glass-card: rgba(13, 10, 33, 0.45);
+  --color-glass-border: rgba(255, 255, 255, 0.07);
+  --color-glass-border-hover: rgba(168, 85, 247, 0.3);
+  
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulseSlow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-border-glow: borderGlow 3s ease infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(1deg); }
+  }
+  @keyframes pulseSlow {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(1.05); }
+  }
+  @keyframes borderGlow {
+    0%, 100% { border-color: rgba(168, 85, 247, 0.2); }
+    50% { border-color: rgba(59, 130, 246, 0.5); }
+  }
+}
+
+/* Base resets & customization */
+html, body {
+  background-color: var(--color-bg-space);
+  color: #f3f4f6;
+  font-family: var(--font-sans);
+  scroll-behavior: auto; /* Handled by Lenis for smooth scrolling */
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #030014;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.2);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.5);
+}
+
+/* Glassmorphism utility classes */
+.glass-panel {
+  background: var(--color-glass-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-glass-border);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel:hover {
+  border-color: var(--color-glass-border-hover);
+  box-shadow: 0 0 30px rgba(168, 85, 247, 0.15);
+  transform: translateY(-4px);
+}
+
+.glass-nav {
+  background: rgba(3, 0, 20, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Glowing text effects */
+.glow-text-purple {
+  text-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+}
+
+.glow-text-blue {
+  text-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+}
+
+/* Magnetic button layout utilities */
+.magnetic-btn {
+  position: relative;
+  transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Grid overlay background */
+.grid-overlay {
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Hide default cursor on desktops to allow custom follow-dot if desired, or standard style */
+.custom-cursor {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-accent-purple);
+  border-radius: 50%;
+  position: fixed;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9999;
+  transition: width 0.3s, height 0.3s, background-color 0.3s;
+}
+
+.custom-cursor-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-accent-blue);
+  border-radius: 50%;
+  position: fixed;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Thunderstorm Rain Background Grid */
+.bg-rain {
+  background-image: linear-gradient(105deg, transparent 49%, rgba(168, 85, 247, 0.45) 50%, transparent 51%);
+  background-size: 35px 120px;
+}
+
+@keyframes rainAnim {
+  0% { background-position: 0px 0px; }
+  100% { background-position: 150px 600px; }
+}
+
+.animate-rain {
+  animation: rainAnim 0.6s linear infinite;
+}
+
+/* Neon Lightning text flicker */
+@keyframes lightningFlicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    text-shadow: 0 0 6px #fff, 0 0 15px rgba(168, 85, 247, 0.85), 0 0 30px rgba(168, 85, 247, 0.65);
+    color: #fff;
+  }
+  20%, 24%, 55% {
+    text-shadow: 0 0 2px rgba(168, 85, 247, 0.2);
+    color: rgba(255, 255, 255, 0.35);
+  }
+}
+
+.lightning-text {
+  animation: lightningFlicker 6s infinite;
+}
+
+/* Electric Current (High-Voltage Border Beam) Card Effect */
+.electric-card {
+  position: relative;
+  background: rgba(13, 10, 33, 0.45);
+  border-radius: 16px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.electric-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    transparent,
+    rgba(168, 85, 247, 0.7) 10%,
+    rgba(59, 130, 246, 0.9) 20%,
+    transparent 35%,
+    transparent 100%
+  );
+  animation: electricRotate 3s linear infinite;
+  z-index: -2;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.electric-card:hover::before {
+  opacity: 1;
+}
+
+.electric-card-inner {
+  position: relative;
+  background: rgb(8, 5, 24);
+  border-radius: 15px;
+  margin: 1.5px;
+  height: calc(100% - 3px);
+  width: calc(100% - 3px);
+  z-index: 1;
+  padding: 32px;
+  overflow: hidden;
+}
+
+@keyframes electricRotate {
+  100% {
+    transform: rotate(360deg);
+  }
+}
